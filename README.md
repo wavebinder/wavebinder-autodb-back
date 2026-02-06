@@ -1,63 +1,63 @@
 # WaveBinder AutoDB Backend
 
-WaveBinder AutoDB Backend è un backend Node.js che **genera automaticamente API REST CRUD** a partire da un **file di configurazione**, senza richiedere la scrittura di codice applicativo.
+WaveBinder AutoDB Backend is a Node.js backend that **automatically generates REST CRUD APIs** from a **configuration file**, without requiring any application code to be written.
 
-Definisci database, schemi e tabelle in un file JSON, avvii il servizio, e ottieni:
+You define databases, schemas, and tables in a JSON file, start the service, and you immediately get:
 
-* endpoint REST pronti all’uso
-* validazione degli input
-* documentazione Swagger
-* supporto a più database tramite Knex
+* ready-to-use REST endpoints
+* input validation
+* Swagger documentation
+* multi-database support via Knex
 
-È pensato per **progetti semplici, prototipi, strumenti interni e backoffice**, con una forte raccomandazione all’uso di **SQLite** per semplicità e zero-setup.
-
----
-
-## Caratteristiche principali
-
-* Generazione automatica di endpoint CRUD
-* Supporto multi-database tramite Knex
-* Swagger UI integrato
-* API Key opzionale
-* Zero codice applicativo da scrivere
-* Distribuzione tramite pacchetto npm locale (`.tgz`)
-* Avvio via CLI
+It is designed for **simple projects, prototypes, internal tools, and backoffice applications**, with a strong recommendation to use **SQLite** for simplicity and zero setup.
 
 ---
 
-## Database supportati
+## Main features
 
-Grazie a Knex sono supportati più database, tra cui:
+* Automatic CRUD endpoint generation
+* Multi-database support via Knex
+* Integrated Swagger UI
+* Optional API Key protection
+* Zero application code required
+* Distributed as a local npm package (`.tgz`)
+* CLI-based startup
 
-* **SQLite** (consigliato)
+---
+
+## Supported databases
+
+Thanks to Knex, multiple databases are supported, including:
+
+* **SQLite** (recommended)
 * PostgreSQL
 * MySQL / MariaDB
 
-Per progetti semplici o embedded, **SQLite è la scelta raccomandata**: nessun servizio esterno, nessuna configurazione complessa.
+For simple or embedded projects, **SQLite is the recommended choice**: no external services and minimal configuration.
 
 ---
 
-## Requisiti
+## Requirements
 
 * Node.js >= 18
 * npm
-* (opzionale) `cross-env` se lavori su Windows
+* (optional) `cross-env` if you are working on Windows
 
 ---
 
-## Installazione
+## Installation
 
-Il pacchetto **non è pubblicato su npm**. Viene distribuito come archivio `.tgz`.
+The package is **not published on npm**. It is distributed as a `.tgz` archive.
 
-### 1. Installazione del pacchetto
+### 1. Package installation
 
-Posizionati nella directory del tuo progetto backend e installa il pacchetto:
+Move to your backend project directory and install the package:
 
 ```bash
 npm install ./wavebinder-autodb-back-0.0.1.tgz
 ```
 
-Oppure, se preferisci installarlo globalmente:
+Or, if you prefer a global installation:
 
 ```bash
 npm install -g ./wavebinder-autodb-back-0.0.1.tgz
@@ -65,31 +65,31 @@ npm install -g ./wavebinder-autodb-back-0.0.1.tgz
 
 ---
 
-### 2. Creazione del file di configurazione
+### 2. Configuration file creation
 
-Crea un file di configurazione, ad esempio:
+Create a configuration file, for example:
 
 ```bash
 autodb.config.json
 ```
 
-Oppure usa `config.json` se preferisci il default.
+Or use `config.json` if you prefer the default name.
 
 ---
 
-## Avvio del servizio
+## Starting the service
 
-Il servizio viene lanciato passando il percorso del file di configurazione tramite variabile d’ambiente `CONFIG_PATH`.
+The service is started by passing the configuration file path via the `CONFIG_PATH` environment variable.
 
-### Avvio consigliato
+### Recommended startup
 
 ```bash
 cross-env CONFIG_PATH=autodb.config.json npx wavebinder-autodb-back
 ```
 
-Se `CONFIG_PATH` non è specificato, il backend cercherà un file `./config.json`.
+If `CONFIG_PATH` is not specified, the backend will look for a `./config.json` file.
 
-All’avvio vedrai un log simile a:
+On startup, you should see a log similar to:
 
 ```text
 WaveBinder Back running on http://localhost:3000
@@ -97,46 +97,46 @@ WaveBinder Back running on http://localhost:3000
 
 ---
 
-## Swagger / API Documentation
+## Swagger / API documentation
 
-Una volta avviato, Swagger UI è disponibile su:
+Once the service is running, Swagger UI is available at:
 
 ```
 http://localhost:<PORT>/docs
 ```
 
-Da lì puoi:
+From there you can:
 
-* esplorare tutti gli endpoint generati
-* vedere schema delle request/response
-* testare le API direttamente dal browser
+* explore all generated endpoints
+* inspect request/response schemas
+* test the APIs directly from the browser
 
 ---
 
-## Sicurezza: API Key
+## Security: API Key
 
-È possibile proteggere automaticamente tutte le API sotto `/api` tramite API Key.
+All APIs under `/api` can be automatically protected using an API Key.
 
-Nel file di configurazione:
+In the configuration file:
 
 ```json
 "useApiKey": "YES",
 "apiKey": "changeme-replace-with-secure-key"
 ```
 
-La chiave deve essere passata tramite header:
+The key must be passed via the HTTP header:
 
 ```
 X-API-KEY: your-api-key
 ```
 
-Se `useApiKey` è impostato a `"NO"`, le API saranno pubbliche.
+If `useApiKey` is set to `"NO"`, the APIs will be publicly accessible.
 
 ---
 
-## Struttura del file di configurazione
+## Configuration file structure
 
-Esempio completo:
+Complete example:
 
 ```json
 {
@@ -176,52 +176,52 @@ Esempio completo:
 
 ---
 
-### Parametri globali
+### Global parameters
 
-| Campo          | Descrizione                            |
-| -------------- | -------------------------------------- |
-| `useApiKey`    | `"YES"` o `"NO"`                       |
-| `apiKey`       | Chiave API se `useApiKey` è attivo     |
-| `port`         | Porta su cui esporre il server         |
-| `defaultLimit` | Limite di default per query di listing |
+| Field          | Description                             |
+| -------------- | --------------------------------------- |
+| `useApiKey`    | `"YES"` or `"NO"`                       |
+| `apiKey`       | API key value if `useApiKey` is enabled |
+| `port`         | Port the server listens on              |
+| `defaultLimit` | Default limit for listing queries       |
 
 ---
 
-### Sezione `databases`
+### `databases` section
 
-Definisce uno o più database da esporre.
+Defines one or more databases to expose.
 
-| Campo        | Descrizione                                   |
+| Field        | Description                                   |
 | ------------ | --------------------------------------------- |
-| `name`       | Nome logico del database                      |
-| `client`     | Driver Knex (`sqlite3`, `pg`, `mysql2`, ecc.) |
-| `connection` | Parametri di connessione                      |
-| `schemas`    | Lista degli schemi esposti                    |
+| `name`       | Logical database name                         |
+| `client`     | Knex driver (`sqlite3`, `pg`, `mysql2`, etc.) |
+| `connection` | Connection parameters                         |
+| `schemas`    | List of exposed schemas                       |
 
 ---
 
-### Sezione `schemas`
+### `schemas` section
 
-Serve principalmente per database che supportano più schemi (es. PostgreSQL).
-Per SQLite il nome è puramente logico.
-
----
-
-### Sezione `tables`
-
-| Campo        | Descrizione                      |
-| ------------ | -------------------------------- |
-| `name`       | Nome della tabella               |
-| `primaryKey` | Chiave primaria                  |
-| `expose`     | `"*"` o lista di colonne esposte |
-
-Ogni tabella genera automaticamente endpoint CRUD.
+Mainly relevant for databases that support multiple schemas (e.g. PostgreSQL).
+For SQLite, the name is purely logical.
 
 ---
 
-## Endpoint generati (overview)
+### `tables` section
 
-Per ogni tabella vengono generati endpoint REST standard:
+| Field        | Description                        |
+| ------------ | ---------------------------------- |
+| `name`       | Table name                         |
+| `primaryKey` | Primary key                        |
+| `expose`     | `"*"` or a list of exposed columns |
+
+Each table automatically generates full CRUD endpoints.
+
+---
+
+## Generated endpoints (overview)
+
+For each table, standard REST endpoints are generated:
 
 * `GET /api/<table>`
 * `GET /api/<table>/:id`
@@ -229,34 +229,34 @@ Per ogni tabella vengono generati endpoint REST standard:
 * `PUT /api/<table>/:id`
 * `DELETE /api/<table>/:id`
 
-Con:
+With:
 
-* paginazione
-* limit configurabile
-* validazione input
-* gestione errori standardizzata
+* pagination
+* configurable limits
+* input validation
+* standardized error handling
 
-I dettagli completi sono sempre consultabili via Swagger.
+Full details are always available via Swagger.
 
 ---
 
-## Filosofia del progetto
+## Project philosophy
 
-WaveBinder AutoDB Backend **non vuole sostituire un backend custom**.
-È pensato per:
+WaveBinder AutoDB Backend **does not aim to replace a custom backend**.
+It is designed for:
 
-* MVP
-* strumenti interni
-* admin panel
-* prototipi rapidi
-* microservizi CRUD senza logica complessa
+* MVPs
+* internal tools
+* admin panels
+* rapid prototypes
+* simple CRUD microservices
 
-Se hai bisogno di business logic avanzata, questo non è lo strumento giusto.
-Se invece vuoi **esporre un database in modo pulito e controllato in 5 minuti**, sì.
+If you need complex business logic, this is not the right tool.
+If you want to **expose a database cleanly and safely in 5 minutes**, it is.
 
 ---
 
 ## License
 
-Tutti i diritti riservati.
-Non destinato alla pubblicazione su npm registry.
+All rights reserved.
+Not intended for publication on the npm registry.
